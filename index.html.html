@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<!--
+  OVA «Leer entre lineas»
+  Comprension lectora inferencial - grado 6.o
+  Autor: Daniel Chavez Aldana
+  I. E. Fe y Alegria Las Americas - Cartagena de Indias
+
+  DOS FORMAS DE USARLO
+  1) Suelto: guarda este archivo y abrelo con doble clic en cualquier navegador.
+     No necesita internet ni instalacion.
+  2) En una pagina de Wix: Editor > Agregar > Insertar > Insertar codigo >
+     Codigo HTML (iframe). Elige "Codigo", pega TODO este archivo y aplica.
+     Dale al recuadro al menos 900 px de alto.
+
+  El recurso no envia ni guarda datos fuera del navegador de quien lo usa.
+-->
+
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leer entre líneas — OVA de comprensión lectora inferencial</title>
+<meta name="author" content="Daniel Chávez Aldana">
+<meta name="description" content="Objeto Virtual de Aprendizaje para el fortalecimiento de la comprensión lectora en el nivel inferencial. Grado sexto. Institución Educativa Fe y Alegría Las Américas.">
+<meta name="keywords" content="comprensión lectora, nivel inferencial, OVA, gamificación, grado sexto">
+<style>
+:root{
+  --papel:#FBF7F0; --tinta:#221E1A; --tinta2:#5A5148;
+  --linea:#DDD3C4; --acento:#1F6F5C; --acento2:#E8F1EE;
+  --pista:#B4690E; --pista2:#FCF1DF;
+  --bien:#1F6F5C; --bien2:#E4F0EC; --mal:#9B3A22; --mal2:#FAEAE4;
+  --fs:17px; --fsLect:19px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:auto;-webkit-text-size-adjust:100%}
+body{
+  background:var(--papel); color:var(--tinta);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-size:var(--fs); line-height:1.6;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 56px}
+header.top{
+  position:sticky;top:0;z-index:20;background:var(--papel);
+  border-bottom:1px solid var(--linea);
+}
+.topin{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.marca{font-weight:700;letter-spacing:.2px}
+.marca small{display:block;font-weight:400;font-size:.72em;color:var(--tinta2)}
+.sp{flex:1}
+button{font-family:inherit;font-size:.95em;cursor:pointer}
+.btn{
+  background:var(--acento);color:#fff;border:0;border-radius:8px;
+  padding:10px 18px;font-weight:600;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:#fff;color:var(--acento);border:1.5px solid var(--acento)}
+.btn.gris{background:#fff;color:var(--tinta2);border:1.5px solid var(--linea)}
+.btn.pista{background:var(--pista2);color:var(--pista);border:1.5px solid var(--pista)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:6px 12px;font-size:.86em;border-radius:6px}
+h1{font-size:1.6em;line-height:1.25;margin:.6em 0 .3em}
+h2{font-size:1.22em;margin:1.4em 0 .4em}
+h3{font-size:1.03em;margin:1.1em 0 .3em}
+p{margin:.6em 0}
+.lect{font-family:Georgia,"Times New Roman",serif;font-size:var(--fsLect);line-height:1.8}
+.card{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:20px 22px;margin:16px 0}
+.card.acento{border-color:var(--acento);background:var(--acento2)}
+.card.pistac{border-color:var(--pista);background:var(--pista2)}
+.card.bienc{border-color:var(--bien);background:var(--bien2)}
+.card.malc{border-color:var(--mal);background:var(--mal2)}
+.eti{
+  display:inline-block;font-size:.75em;font-weight:700;letter-spacing:.6px;
+  text-transform:uppercase;color:var(--tinta2);margin-bottom:6px
+}
+.op{
+  display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--linea);
+  border-radius:10px;padding:12px 14px;margin:8px 0;font-size:1em;line-height:1.5;color:var(--tinta)
+}
+.op:hover:not(:disabled){border-color:var(--acento);background:var(--acento2)}
+.op.ok{border-color:var(--bien);background:var(--bien2)}
+.op.no{border-color:var(--mal);background:var(--mal2)}
+.op .mk{font-weight:700;margin-right:8px}
+.barra{height:8px;background:var(--linea);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.barra i{display:block;height:100%;background:var(--acento);transition:width .3s}
+.mini{font-size:.85em;color:var(--tinta2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.nivel{
+  background:#fff;border:1px solid var(--linea);border-radius:12px;padding:16px;
+  text-align:left;display:block;width:100%
+}
+.nivel:hover:not(:disabled){border-color:var(--acento)}
+.nivel .n{font-size:.78em;color:var(--tinta2);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.nivel .t{font-weight:700;margin:4px 0 2px;font-size:1.05em}
+.nivel .d{font-size:.86em;color:var(--tinta2)}
+.est{margin-top:8px;font-size:.82em;font-weight:700}
+.est.p{color:var(--acento)}
+.est.b{color:var(--tinta2)}
+table{border-collapse:collapse;width:100%;font-size:.9em;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--tinta)}
+.tok{cursor:pointer;border-bottom:2px dotted var(--acento);padding:1px 2px;border-radius:3px}
+.tok:hover{background:var(--acento2)}
+.tok.sel{background:var(--acento);color:#fff}
+.tok.okm{background:var(--bien2);outline:2px solid var(--bien)}
+.tok.nom{background:var(--mal2);outline:2px solid var(--mal)}
+.res{background:#FFF3C4;outline:2px solid var(--pista);border-radius:3px;padding:0 2px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.par{grid-template-columns:1fr}}
+.pz{
+  background:#fff;border:1.5px solid var(--linea);border-radius:10px;padding:10px 12px;
+  margin:8px 0;cursor:pointer;font-size:.95em;line-height:1.45
+}
+.pz:hover:not(.done){border-color:var(--acento)}
+.pz.act{border-color:var(--acento);background:var(--acento2)}
+.pz.done{opacity:.5;cursor:default;border-style:dashed}
+textarea{
+  width:100%;font-family:inherit;font-size:1em;padding:12px;border:1.5px solid var(--linea);
+  border-radius:10px;background:#fff;color:var(--tinta);min-height:96px;resize:vertical
+}
+input[type=text]{
+  font-family:inherit;font-size:1em;padding:10px 12px;border:1.5px solid var(--linea);
+  border-radius:8px;background:#fff;color:var(--tinta)
+}
+.ins{display:inline-block;background:var(--acento2);border:1px solid var(--acento);color:var(--acento);
+  border-radius:99px;padding:4px 12px;font-size:.82em;font-weight:600;margin:4px 6px 0 0}
+.ins.off{background:#fff;border-color:var(--linea);color:#B7AFA4}
+ul.lim{margin:.4em 0 .4em 1.1em;padding:0}
+ul.lim li{margin:.3em 0}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+svg.fig{display:block;max-width:100%;height:auto;margin:14px auto}
+.oculto{display:none}
+.aviso{font-size:.86em;color:var(--tinta2);border-left:3px solid var(--linea);padding-left:12px;margin:12px 0}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:.95em}
+.chk input{margin-top:5px;transform:scale(1.15)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <div class="marca">Leer entre líneas
+      <small>OVA · comprensión lectora inferencial · grado 6.º</small>
+    </div>
+    <div class="sp"></div>
+    <span class="mini" id="quien"></span>
+    <button class="btn gris sm" onclick="fuente()">A+ / A−</button>
+    <button class="btn gris sm" onclick="ir('bitacora')">Mi bitácora</button>
+    <button class="btn gris sm" onclick="ir('mapa')">Niveles</button>
+  </div>
+</header>
+
+<div class="wrap" id="app"></div>
+
+<script>
+/* =======================================================================
+   OVA "Leer entre líneas"
+   Autor: Daniel Chávez Aldana
+   Institución Educativa Fe y Alegría Las Américas — Cartagena
+   Recurso autocontenido. No requiere conexión ni instalación.
+   Todos los textos son de elaboración propia o adaptaciones de
+   tradición oral de dominio público.
+   ======================================================================= */
+
+/* ---------------------- FIGURAS (función pedagógica) ------------------- */
+const FIG = {
+  anticipar:`<svg class="fig" viewBox="0 0 620 96" role="img" aria-label="Línea de tiempo con tres momentos: lo leído, el ahora y lo que sigue, marcado con una interrogación">
+    <line x1="30" y1="60" x2="590" y2="60" stroke="#DDD3C4" stroke-width="3"/>
+    <circle cx="120" cy="60" r="9" fill="#1F6F5C"/><circle cx="310" cy="60" r="9" fill="#1F6F5C"/>
+    <circle cx="500" cy="60" r="13" fill="#FCF1DF" stroke="#B4690E" stroke-width="3"/>
+    <text x="500" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#B4690E">?</text>
+    <text x="120" y="36" text-anchor="middle" font-size="13" fill="#5A5148">lo que ya leí</text>
+    <text x="310" y="36" text-anchor="middle" font-size="13" fill="#5A5148">lo que leo ahora</text>
+    <text x="500" y="36" text-anchor="middle" font-size="13" fill="#B4690E">lo que sigue</text>
+    <text x="310" y="88" text-anchor="middle" font-size="12" fill="#5A5148">Anticipar es usar lo de atrás para imaginar lo de adelante.</text></svg>`,
+  causa:`<svg class="fig" viewBox="0 0 620 96" role="img" aria-label="Esquema de causa que produce una consecuencia, con el vínculo entre ambas marcado como no dicho en el texto">
+    <rect x="40" y="26" width="190" height="46" rx="9" fill="#E8F1EE" stroke="#1F6F5C" stroke-width="2"/>
+    <text x="135" y="55" text-anchor="middle" font-size="15" fill="#1F6F5C" font-weight="700">CAUSA</text>
+    <rect x="390" y="26" width="190" height="46" rx="9" fill="#E8F1EE" stroke="#1F6F5C" stroke-width="2"/>
+    <text x="485" y="55" text-anchor="middle" font-size="15" fill="#1F6F5C" font-weight="700">CONSECUENCIA</text>
+    <line x1="235" y1="49" x2="380" y2="49" stroke="#B4690E" stroke-width="3" stroke-dasharray="7 6"/>
+    <polygon points="386,49 375,44 375,54" fill="#B4690E"/>
+    <text x="308" y="26" text-anchor="middle" font-size="12" fill="#B4690E">el texto no lo dice</text></svg>`,
+  contexto:`<svg class="fig" viewBox="0 0 620 96" role="img" aria-label="Una palabra desconocida rodeada por las palabras vecinas que ayudan a deducir su significado">
+    <rect x="240" y="30" width="140" height="40" rx="8" fill="#FCF1DF" stroke="#B4690E" stroke-width="2.5"/>
+    <text x="310" y="56" text-anchor="middle" font-size="14" fill="#B4690E" font-weight="700">palabra rara</text>
+    <rect x="60" y="34" width="150" height="32" rx="7" fill="#fff" stroke="#DDD3C4" stroke-width="2"/>
+    <text x="135" y="55" text-anchor="middle" font-size="13" fill="#5A5148">lo que va antes</text>
+    <rect x="410" y="34" width="150" height="32" rx="7" fill="#fff" stroke="#DDD3C4" stroke-width="2"/>
+    <text x="485" y="55" text-anchor="middle" font-size="13" fill="#5A5148">lo que va después</text>
+    <line x1="212" y1="50" x2="236" y2="50" stroke="#1F6F5C" stroke-width="2.5"/>
+    <line x1="384" y1="50" x2="408" y2="50" stroke="#1F6F5C" stroke-width="2.5"/>
+    <text x="310" y="88" text-anchor="middle" font-size="12" fill="#5A5148">Los vecinos de una palabra dicen mucho sobre ella.</text></svg>`,
+  relacion:`<svg class="fig" viewBox="0 0 620 118" role="img" aria-label="Tres ideas sueltas del texto que se conectan en una idea principal que no está escrita">
+    <circle cx="110" cy="34" r="20" fill="#fff" stroke="#1F6F5C" stroke-width="2"/>
+    <circle cx="310" cy="26" r="20" fill="#fff" stroke="#1F6F5C" stroke-width="2"/>
+    <circle cx="510" cy="34" r="20" fill="#fff" stroke="#1F6F5C" stroke-width="2"/>
+    <text x="110" y="39" text-anchor="middle" font-size="12" fill="#1F6F5C">idea</text>
+    <text x="310" y="31" text-anchor="middle" font-size="12" fill="#1F6F5C">idea</text>
+    <text x="510" y="39" text-anchor="middle" font-size="12" fill="#1F6F5C">idea</text>
+    <line x1="118" y1="52" x2="290" y2="80" stroke="#DDD3C4" stroke-width="2.5"/>
+    <line x1="310" y1="46" x2="310" y2="72" stroke="#DDD3C4" stroke-width="2.5"/>
+    <line x1="502" y1="52" x2="330" y2="80" stroke="#DDD3C4" stroke-width="2.5"/>
+    <rect x="200" y="76" width="220" height="34" rx="8" fill="#E8F1EE" stroke="#1F6F5C" stroke-width="2.5"/>
+    <text x="310" y="98" text-anchor="middle" font-size="13" fill="#1F6F5C" font-weight="700">idea principal (no escrita)</text></svg>`,
+  proposito:`<svg class="fig" viewBox="0 0 620 108" role="img" aria-label="Un mismo hecho contado con tres propósitos distintos: informar, convencer y emocionar">
+    <rect x="230" y="10" width="160" height="34" rx="8" fill="#fff" stroke="#5A5148" stroke-width="2"/>
+    <text x="310" y="32" text-anchor="middle" font-size="13" fill="#5A5148" font-weight="700">un mismo hecho</text>
+    <line x1="290" y1="46" x2="150" y2="66" stroke="#DDD3C4" stroke-width="2.5"/>
+    <line x1="310" y1="46" x2="310" y2="66" stroke="#DDD3C4" stroke-width="2.5"/>
+    <line x1="330" y1="46" x2="470" y2="66" stroke="#DDD3C4" stroke-width="2.5"/>
+    <rect x="70" y="68" width="160" height="32" rx="8" fill="#E8F1EE" stroke="#1F6F5C" stroke-width="2"/>
+    <text x="150" y="89" text-anchor="middle" font-size="13" fill="#1F6F5C">para informar</text>
+    <rect x="230" y="68" width="160" height="32" rx="8" fill="#E8F1EE" stroke="#1F6F5C" stroke-width="2"/>
+    <text x="310" y="89" text-anchor="middle" font-size="13" fill="#1F6F5C">para convencer</text>
+    <rect x="390" y="68" width="160" height="32" rx="8" fill="#E8F1EE" stroke="#1F6F5C" stroke-width="2"/>
+    <text x="470" y="89" text-anchor="middle" font-size="13" fill="#1F6F5C">para conmover</text></svg>`,
+  integra:`<svg class="fig" viewBox="0 0 620 92" role="img" aria-label="Las cinco operaciones inferenciales confluyen en la comprensión del texto">
+    <text x="310" y="20" text-anchor="middle" font-size="13" fill="#5A5148">anticipar · deducir · descifrar · relacionar · descubrir la intención</text>
+    <line x1="60" y1="34" x2="310" y2="62" stroke="#DDD3C4" stroke-width="2"/>
+    <line x1="185" y1="34" x2="310" y2="62" stroke="#DDD3C4" stroke-width="2"/>
+    <line x1="310" y1="34" x2="310" y2="62" stroke="#DDD3C4" stroke-width="2"/>
+    <line x1="435" y1="34" x2="310" y2="62" stroke="#DDD3C4" stroke-width="2"/>
+    <line x1="560" y1="34" x2="310" y2="62" stroke="#DDD3C4" stroke-width="2"/>
+    <rect x="205" y="60" width="210" height="30" rx="8" fill="#E8F1EE" stroke="#1F6F5C" stroke-width="2.5"/>
+    <text x="310" y="80" text-anchor="middle" font-size="13" fill="#1F6F5C" font-weight="700">entender de verdad el texto</text></svg>`
+};
+
+/* --------------------------- CONTENIDO --------------------------------- */
+const NIVELES = [
+{
+  id:0, nombre:"Nivel 0", titulo:"Cómo funciona esto", op:"Familiarización",
+  objetivo:"Reconocer las partes del recurso y practicar una deducción sencilla.",
+  pistas:3, fig:null,
+  pasos:[
+    {tipo:"info", h:"Antes de empezar", txt:[
+      "Este recurso tiene seis niveles. En cada uno vas a trabajar una forma distinta de <b>deducir lo que el texto no dice</b>.",
+      "Siempre funciona igual: primero una pregunta para pensar, después una lectura por partes, después unos retos y al final un reto sin ayuda.",
+      "Si te atascas, puedes pedir una <b>pista</b>. Pedir pistas no está mal: lo que importa es que entiendas, no que vayas rápido. Eso sí, cada nivel tendrá menos pistas que el anterior, porque cada vez las vas a necesitar menos."
+    ]},
+    {tipo:"texto", h:"Lee esto", audio:true, parrafos:[
+      "Don Elías llegó al colegio con la caja de icopor más temprano que otros días. La abrió, miró adentro y volvió a cerrarla. Se sentó en el andén, se quitó la gorra y se quedó mirando el portón cerrado.",
+      "Un celador se asomó y le dijo algo. Don Elías asintió despacio y empezó a empujar el carrito de vuelta."
+    ]},
+    {tipo:"reto", op:"Práctica", enun:"¿Por qué don Elías se devolvió con el carrito?",
+      ops:[
+        {t:"Porque se le dañó el carrito.", ok:false, fb:"El texto no menciona ningún daño. Fíjate en lo que hace justo antes: mira el portón cerrado y habla con el celador."},
+        {t:"Porque ese día no había clases y no iba a poder vender.", ok:true, fb:"Correcto. El texto no lo dice, pero lo deja ver: el portón cerrado y lo que le informa el celador explican que se devuelva."},
+        {t:"Porque se le acabó lo que vendía.", ok:false, fb:"Si se le hubiera acabado, no habría abierto la caja para mirar adentro al llegar."},
+        {t:"Porque el celador lo echó del colegio.", ok:false, fb:"El texto dice que el celador le dijo algo y que don Elías asintió, no que lo echara. Asentir indica que recibió una información."}
+      ],
+      pistas:["Vuelve a leer qué mira don Elías antes de sentarse.","El portón está cerrado y él se sienta a esperar. ¿Qué esperaba?","El celador le da una información y él entiende que no tiene sentido quedarse."],
+      resalta:"se quedó mirando el portón cerrado"},
+    {tipo:"cierre", txt:"Eso que acabas de hacer se llama <b>inferir</b>: entender algo que el texto no escribió, usando lo que sí escribió. Los cinco niveles que siguen entrenan cinco maneras distintas de hacerlo."}
+  ]
+},
+{
+  id:1, nombre:"Nivel 1", titulo:"Anticipar", op:"Anticipación de acontecimientos (D1)",
+  objetivo:"Formular predicciones plausibles sobre lo que sigue, apoyándote en indicios del texto.",
+  pistas:3, fig:FIG.anticipar,
+  pasos:[
+    {tipo:"organizador", enun:"Piensa antes de leer: si alguien lleva una mochila apretada contra el pecho para ir a la escuela de la esquina, ¿qué se te ocurre?",
+      ops:[
+        {t:"Que lleva algo que se puede dañar o regar.", fb:"Buena hipótesis. Guárdala: vas a comprobar si el texto la confirma."},
+        {t:"Que lleva algo que no quiere que le vean.", fb:"Buena hipótesis. Guárdala: vas a comprobar si el texto la confirma."},
+        {t:"Que tiene frío.", fb:"Es posible, aunque en Cartagena resulta menos probable. Guárdala igual y compárala con lo que leas."}
+      ],
+      cierre:"No hay respuesta correcta todavía. Anticipar es arriesgar una idea y luego revisarla."},
+    {tipo:"texto", h:"Primera parte", audio:true, parrafos:[
+      "Yulieth salió de la casa antes de que el sol calentara. Llevaba la mochila apretada contra el pecho, con las dos manos, aunque la escuela quedaba a media cuadra.",
+      "En el camino no saludó a nadie. Caminaba mirando al piso y esquivando los huecos con cuidado, como si el suelo pudiera moverse."
+    ]},
+    {tipo:"reto", op:"Anticipar", enun:"Con lo que llevas leído, ¿qué es lo más probable que ocurra en la escuela?",
+      ops:[
+        {t:"Yulieth va a mostrarles a sus compañeros lo que trae.", ok:false, fb:"Si quisiera mostrarlo, no lo llevaría apretado contra el pecho ni caminaría sin saludar a nadie."},
+        {t:"Yulieth va a esconder la mochila o a mantenerla cerrada.", ok:true, fb:"Coherente con los indicios: la aprieta, no saluda, mira al piso. Todo indica que quiere que nadie note lo que lleva."},
+        {t:"Yulieth va a llegar tarde a clase.", ok:false, fb:"Salió temprano y la escuela queda a media cuadra. El texto apunta en otra dirección."},
+        {t:"Yulieth va a perder la mochila en el camino.", ok:false, fb:"La lleva con las dos manos y camina con cuidado. Es lo contrario de lo que sugiere el texto."}
+      ],
+      pistas:["¿Cómo lleva la mochila? ¿Con descuido o con cuidado?","No saluda a nadie y mira al piso. Eso dice algo de lo que quiere que pase.","Todos los indicios apuntan a que quiere pasar desapercibida."],
+      resalta:"Llevaba la mochila apretada contra el pecho"},
+    {tipo:"texto", h:"Segunda parte", audio:true, parrafos:[
+      "En el recreo, sus compañeras sacaron el refrigerio y se sentaron en las escalas. Yulieth dijo que no tenía hambre y se quedó con la mochila en las piernas.",
+      "Cuando sonó el timbre para volver a clase, ella no entró. Miró para los dos lados y caminó rápido hacia el patio de atrás, donde nadie va porque hay monte."
+    ]},
+    {tipo:"reto", op:"Anticipar", enun:"¿Qué es lo más probable que Yulieth haga en el patio de atrás?",
+      ops:[
+        {t:"Va a abrir la mochila y a sacar lo que trae.", ok:true, fb:"Es lo que anuncian todos los indicios: aguantó toda la mañana, buscó un lugar donde nadie va y miró a los lados antes de entrar."},
+        {t:"Va a escaparse del colegio por atrás.", ok:false, fb:"Nada indica que quiera irse. Al contrario: aguantó el recreo entero esperando el momento."},
+        {t:"Va a esconder la mochila entre el monte y volver a clase.", ok:false, fb:"Si solo quisiera esconderla, pudo hacerlo en el recreo. Esperó a estar sola, no a librarse de la mochila."},
+        {t:"Va a encontrarse con una amiga.", ok:false, fb:"El texto insiste en que allí no va nadie. Ese detalle está puesto para indicar soledad, no encuentro."}
+      ],
+      pistas:["Ella dijo que no tenía hambre pero no soltó la mochila. ¿Estaba esperando algo?","Escogió el único lugar donde no va nadie.","Miró para los dos lados: no quiere testigos de lo que va a hacer."],
+      resalta:"caminó rápido hacia el patio de atrás, donde nadie va porque hay monte"},
+    {tipo:"texto", h:"Tercera parte", audio:true, parrafos:[
+      "Del fondo de la mochila sacó un plato de plástico tapado con una bolsa. Lo destapó con cuidado y lo puso junto al muro.",
+      "Entonces salieron de entre las matas tres gatos flacos. Yulieth se agachó, se quedó quieta y esperó a que comieran. Solo cuando el plato quedó vacío se limpió las manos en el uniforme y volvió al salón.",
+      "Al otro día salió otra vez antes de que el sol calentara."
+    ]},
+    {tipo:"consolidacion", op:"Anticipar", enun:"Última línea: «Al otro día salió otra vez antes de que el sol calentara». ¿Qué te permite deducir esa frase?",
+      ops:[
+        {t:"Que a Yulieth le gusta madrugar.", ok:false, fb:"El texto no habla de gustos. La frase repite exactamente el comienzo, y esa repetición significa otra cosa."},
+        {t:"Que lo que hizo no fue un día suelto, sino algo que repite.", ok:true, fb:"Exacto. La frase repite el arranque del relato y con eso indica que la escena vuelve a empezar: es una costumbre suya, no una casualidad."},
+        {t:"Que al otro día iba a hacer algo distinto.", ok:false, fb:"La frase es idéntica al comienzo. Si algo anuncia, es repetición, no cambio."},
+        {t:"Que ese día la iban a descubrir.", ok:false, fb:"Nada en el texto anuncia un descubrimiento. Estás agregando información que el relato no ofrece."}
+      ]},
+    {tipo:"cierre", txt:"Anticipar no es adivinar. Es usar los indicios que el texto va dejando —cómo carga la mochila, a dónde va, qué evita— para imaginar lo que sigue, y después revisar si acertaste."}
+  ]
+},
+{
+  id:2, nombre:"Nivel 2", titulo:"Deducir", op:"Deducción de causas y consecuencias (D2)",
+  objetivo:"Establecer relaciones de causa y consecuencia que el texto no enuncia.",
+  pistas:3, fig:FIG.causa,
+  pasos:[
+    {tipo:"organizador", enun:"Antes de leer: cuando se va la luz en un barrio y no vuelve en toda la noche, ¿qué suele pasar?",
+      ops:[
+        {t:"La gente sale de las casas.", fb:"Ten presente esa idea mientras lees."},
+        {t:"Hace más calor adentro que afuera.", fb:"Ten presente esa idea mientras lees."},
+        {t:"Nadie puede ver televisión ni cargar el celular.", fb:"Ten presente esa idea mientras lees."}
+      ],
+      cierre:"Lo que ya sabes del barrio te va a servir para deducir lo que el texto no explica."},
+    {tipo:"texto", h:"El día que se fue la luz", audio:true, parrafos:[
+      "El apagón empezó a las siete de la noche y no se arregló hasta la madrugada. Al principio la gente esperó adentro, con la puerta abierta y el abanico quieto.",
+      "A la media hora, doña Nubia sacó una silla plástica al andén. Después salió el de la tienda con un radio de pilas y lo puso en la ventana. Y después salieron casi todos.",
+      "Los muchachos armaron un partido en la mitad de la calle porque no pasaban carros. Los viejos se quedaron hablando hasta tarde, y algunos se enteraron esa noche del nombre del vecino de al lado.",
+      "Cuando volvió la luz, a las cuatro de la mañana, la calle se fue quedando sola otra vez."
+    ]},
+    {tipo:"emparejar", op:"Deducir", enun:"Une cada hecho con lo que lo explica. El texto no lo dice: tienes que deducirlo.",
+      izq:[
+        {id:"a", t:"La gente sacó sillas al andén."},
+        {id:"b", t:"Los muchachos armaron un partido en la calle."},
+        {id:"c", t:"Algunos supieron esa noche el nombre del vecino."},
+        {id:"d", t:"Cuando volvió la luz, la calle se quedó sola."}
+      ],
+      der:[
+        {id:"a", t:"Porque adentro no había abanico y el calor era insoportable."},
+        {id:"b", t:"Porque sin luz no pasaban carros y la calle quedó libre."},
+        {id:"c", t:"Porque normalmente cada quien está encerrado en su casa y no se cruzan."},
+        {id:"d", t:"Porque cada uno volvió a lo de siempre: televisor, celular, abanico."}
+      ],
+      pistas:["Piensa en qué cambió cuando se fue la luz: el calor, la oscuridad, el silencio de los carros.","Cada consecuencia tiene una causa que el texto insinúa pero no explica.","La última pareja es la más importante: la calle se vacía por la misma razón por la que se había llenado."]},
+    {tipo:"reto", op:"Deducir", enun:"El texto dice que «algunos se enteraron esa noche del nombre del vecino de al lado». ¿Qué se puede deducir de esa frase sobre cómo era la vida del barrio antes del apagón?",
+      ops:[
+        {t:"Que en el barrio la gente era grosera entre sí.", ok:false, fb:"No aparece ningún gesto de grosería. Que no se conozcan no significa que se traten mal."},
+        {t:"Que los vecinos vivían cerca pero casi no se hablaban.", ok:true, fb:"Correcto. Si se enteraron esa noche del nombre del vecino de al lado, es porque antes convivían sin tratarse."},
+        {t:"Que muchos vecinos acababan de mudarse al barrio.", ok:false, fb:"El texto no menciona mudanzas. Además, doña Nubia y el de la tienda aparecen como figuras conocidas del lugar."},
+        {t:"Que el barrio era muy grande y por eso no se conocían.", ok:false, fb:"Se habla del vecino <i>de al lado</i>: la distancia no explica nada aquí."}
+      ],
+      pistas:["Fíjate en la expresión «de al lado»: es la casa más cercana posible.","Si necesitaron un apagón para saber ese nombre, ¿qué pasaba antes?","La frase dice algo sobre la vida del barrio sin decirlo directamente."],
+      resalta:"algunos se enteraron esa noche del nombre del vecino de al lado"},
+    {tipo:"consolidacion", op:"Deducir", enun:"Sin pistas: ¿por qué el autor termina el texto diciendo que la calle «se fue quedando sola otra vez»?",
+      ops:[
+        {t:"Para informar la hora exacta en que volvió la luz.", ok:false, fb:"La hora ya la había dicho. La frase final agrega otra cosa."},
+        {t:"Para mostrar que lo que unió al barrio desapareció apenas volvió la rutina.", ok:true, fb:"Exacto. El contraste entre la calle llena y la calle sola muestra que el encuentro dependió del apagón y no de una decisión de los vecinos."},
+        {t:"Para explicar que la gente se fue a dormir porque era tarde.", ok:false, fb:"Eso explicaría el hecho, pero no el «otra vez», que marca un regreso al estado anterior."},
+        {t:"Para advertir que los apagones son peligrosos.", ok:false, fb:"El texto no presenta el apagón como un peligro en ningún momento."}
+      ]},
+    {tipo:"escritura", op:"Deducir", enun:"Escribe con tus palabras: ¿qué ganó el barrio esa noche y por qué lo perdió después? Apóyate en algo que diga el texto.",
+      criterios:["Digo qué ganó el barrio (que los vecinos se encontraron y se conocieron).",
+                 "Digo por qué lo perdió (porque al volver la luz cada uno regresó a encerrarse).",
+                 "Me apoyo en algo que dice el texto, con mis propias palabras."],
+      modelo:"Esa noche el barrio ganó que la gente saliera y se hablara: hasta supieron el nombre del vecino de al lado. Lo perdió cuando volvió la luz, porque cada quien se metió otra vez a su casa con el televisor y el abanico, y la calle se quedó sola."},
+    {tipo:"cierre", txt:"Deducir causas y consecuencias es preguntarle al texto «¿por qué pasó esto?» y «¿qué se sigue de aquí?», aunque el texto no lo explique."}
+  ]
+},
+{
+  id:3, nombre:"Nivel 3", titulo:"Descifrar", op:"Significado por contexto (D3)",
+  objetivo:"Deducir el sentido de palabras y expresiones a partir de lo que las rodea.",
+  pistas:2, fig:FIG.contexto,
+  pasos:[
+    {tipo:"organizador", enun:"Antes de leer: cuando no entiendes una palabra, ¿qué haces primero?",
+      ops:[
+        {t:"Sigo leyendo a ver si más adelante se entiende.", fb:"Es una buena estrategia y es justo la que vas a entrenar aquí."},
+        {t:"Pregunto o busco en el diccionario.", fb:"Sirve, pero no siempre lo tienes a mano. Aquí vas a entrenar otra vía: deducirla del contexto."},
+        {t:"Me salto la palabra.", fb:"Es lo más común, y también lo que más se pierde. Vamos a probar otra cosa."}
+      ],
+      cierre:"El texto casi siempre deja pistas alrededor de la palabra difícil."},
+    {tipo:"texto", h:"La vaca del salón", audio:true, parrafos:[
+      "Faltaban tres días para el cierre del año y el salón todavía no tenía con qué hacer la despedida. Camilo propuso hacer una vaca: cada uno ponía lo que pudiera y con eso compraban.",
+      "Al principio la cosa iba lenta. Pero cuando Kelly llevó la lista pegada en la pared, con lo que había puesto cada quien, el asunto se destrabó y en dos días completaron.",
+      "El profesor los dejó usar el salón, pero les advirtió que no dieran papaya: nada de sacar equipos de sonido al patio ni de quedarse después de la hora de salida.",
+      "El día de la despedida a Camilo le tocó organizar todo solo, porque los demás llegaron tarde. Al final se le veía cansado, pero no dijo ni mu."
+    ]},
+    {tipo:"marcado", op:"Descifrar", enun:"En el segundo párrafo, señala la palabra que indica que el problema dejó de estar frenado.",
+      fragmento:[
+        {t:"Al principio la cosa iba "},{t:"lenta",sel:true,id:"lenta"},
+        {t:". Pero cuando Kelly llevó la lista pegada en la pared, con lo que había puesto cada quien, el asunto se "},
+        {t:"destrabó",sel:true,id:"destrabo"},
+        {t:" y en dos días "},{t:"completaron",sel:true,id:"completaron"},{t:"."}
+      ],
+      correcto:"destrabo",
+      fbOk:"Correcto. «Destrabó» significa que se soltó lo que estaba atascado: antes iba lento, después completaron en dos días.",
+      fbNo:"Esa palabra no indica el desbloqueo. Busca el verbo que marca el cambio entre «iba lenta» y «en dos días completaron».",
+      pistas:["Compara lo que pasaba antes y lo que pasó después de la lista de Kelly.","La palabra está entre «el asunto se» y «y en dos días completaron»."]},
+    {tipo:"reto", op:"Descifrar", enun:"En el texto, «hacer una vaca» significa:",
+      ops:[
+        {t:"Comprar un animal entre todos.", ok:false, fb:"Lo que compran es para una despedida en el salón. El texto aclara enseguida en qué consiste: cada uno pone lo que pueda."},
+        {t:"Reunir dinero entre varias personas para algo común.", ok:true, fb:"Correcto, y el propio texto lo explica justo después: «cada uno ponía lo que pudiera y con eso compraban»."},
+        {t:"Hacer un dibujo para decorar el salón.", ok:false, fb:"No hay nada en el texto sobre dibujar o decorar."},
+        {t:"Repartirse las tareas de la fiesta.", ok:false, fb:"Se acerca, pero lo que se reparte según el texto es el aporte, no las tareas."}
+      ],
+      pistas:["La frase que sigue a la expresión la explica casi por completo.","«Cada uno ponía lo que pudiera» ¿ponía qué?"],
+      resalta:"cada uno ponía lo que pudiera y con eso compraban"},
+    {tipo:"reto", op:"Descifrar", enun:"El profesor les advierte que «no dieran papaya». Por lo que dice después, la expresión significa:",
+      ops:[
+        {t:"Que no repartieran comida en el patio.", ok:false, fb:"Lo que prohíbe no tiene que ver con comida: habla de equipos de sonido y de la hora de salida."},
+        {t:"Que no se expusieran ni dieran motivos para un problema.", ok:true, fb:"Correcto. Los dos ejemplos que da —no sacar equipos, no quedarse después de la hora— son formas de no exponerse."},
+        {t:"Que no gastaran más dinero del que tenían.", ok:false, fb:"La advertencia viene después del permiso para usar el salón; no habla de plata."},
+        {t:"Que no invitaran a estudiantes de otros salones.", ok:false, fb:"El texto no menciona invitados de otros cursos."}
+      ],
+      pistas:["Después de los dos puntos el profesor da dos ejemplos concretos. Léelos como definición.","¿Qué tienen en común «sacar equipos al patio» y «quedarse después de la hora»?"],
+      resalta:"nada de sacar equipos de sonido al patio ni de quedarse después de la hora de salida"},
+    {tipo:"consolidacion", op:"Descifrar", enun:"Sin pistas: al final, «no dijo ni mu» quiere decir que Camilo:",
+      ops:[
+        {t:"Habló en voz muy baja.", ok:false, fb:"La expresión no gradúa el volumen: indica ausencia total de queja."},
+        {t:"No se quejó, aunque tenía motivos.", ok:true, fb:"Correcto. Viene después de «se le veía cansado» y de que los demás llegaran tarde: el contraste muestra que se calló."},
+        {t:"Se fue sin despedirse.", ok:false, fb:"El texto no dice que se haya ido; dice que no dijo nada."},
+        {t:"No entendió lo que había pasado.", ok:false, fb:"Nada indica confusión. Lo que el texto marca es que tenía razones para reclamar y no reclamó."}
+      ]},
+    {tipo:"cierre", txt:"No hace falta conocer todas las palabras para entender un texto. Lo que va antes y lo que va después casi siempre alcanza para deducirlas."}
+  ]
+},
+{
+  id:4, nombre:"Nivel 4", titulo:"Relacionar", op:"Relaciones entre ideas (D4)",
+  objetivo:"Conectar ideas separadas del texto, resolver referentes y formular la idea principal no enunciada.",
+  pistas:2, fig:FIG.relacion,
+  pasos:[
+    {tipo:"organizador", enun:"Antes de leer: en un texto, palabras como «ella», «eso» o «allí» reemplazan a algo dicho antes. ¿Para qué crees que sirven?",
+      ops:[
+        {t:"Para no repetir la misma palabra todo el tiempo.", fb:"Así es. Y por eso hay que saber a qué reemplazan, o se pierde el hilo."},
+        {t:"Para hacer el texto más difícil.", fb:"No es su intención, aunque a veces lo parezca. Sirven para no repetir."},
+        {t:"Para adornar la escritura.", fb:"Más que adornar, cumplen una función: evitar la repetición y encadenar las ideas."}
+      ],
+      cierre:"Relacionar ideas es, en buena parte, saber a qué se refiere cada palabra."},
+    {tipo:"texto", h:"El agua que no llega igual para todos", audio:true, parrafos:[
+      "En muchos barrios de la ciudad el agua llega por tubería todos los días y nadie piensa en ella. En otros llega por horas, dos o tres veces por semana, y hay sectores donde no llega nunca.",
+      "En esos sectores la gente compra el agua en carrotanques. La paga más cara que quienes la reciben por tubería, y además tiene que almacenarla en tanques y canecas.",
+      "Eso trae un problema añadido. El agua guardada al aire libre se convierte en criadero de zancudos, y los zancudos transmiten dengue. Por eso los barrios donde menos agua llega suelen ser también los que más casos de dengue reportan.",
+      "El servicio se mide muchas veces por cobertura: cuántas casas están conectadas a la red. Pero estar conectado y recibir agua no siempre son la misma cosa."
+    ]},
+    {tipo:"marcado", op:"Relacionar", enun:"En el tercer párrafo, «Eso trae un problema añadido». Señala en el texto de abajo a qué se refiere «Eso».",
+      fragmento:[
+        {t:"En esos sectores la gente "},{t:"compra el agua en carrotanques",sel:true,id:"compra"},
+        {t:". La paga "},{t:"más cara",sel:true,id:"cara"},
+        {t:" que quienes la reciben por tubería, y además tiene que "},
+        {t:"almacenarla en tanques y canecas",sel:true,id:"almacena"},{t:"."}
+      ],
+      correcto:"almacena",
+      fbOk:"Correcto. El problema añadido —zancudos y dengue— viene de guardar el agua, no de comprarla ni de su precio.",
+      fbNo:"Revisa qué causa el problema del párrafo siguiente: los zancudos aparecen por el agua guardada.",
+      pistas:["Lee primero cuál es el problema añadido y después busca qué lo produce.","Los zancudos se crían en agua quieta. ¿Qué parte del párrafo anterior habla de agua quieta?"]},
+    {tipo:"reto", op:"Relacionar", enun:"¿Cuál es la idea principal del texto, aunque no esté escrita en ninguna oración?",
+      ops:[
+        {t:"El dengue es una enfermedad grave que transmiten los zancudos.", ok:false, fb:"El dengue aparece como consecuencia dentro del razonamiento, no como tema del texto."},
+        {t:"La desigualdad en el acceso al agua produce otras desigualdades encadenadas.", ok:true, fb:"Correcto. El texto encadena: menos agua, más gasto, almacenamiento, zancudos, dengue. Ese encadenamiento es la idea, y no está escrita en ninguna oración."},
+        {t:"Los carrotanques cobran el agua demasiado cara.", ok:false, fb:"Es un dato del texto, no su idea principal. Aparece como un eslabón de la cadena."},
+        {t:"La cobertura del servicio de agua se mide de manera equivocada.", ok:false, fb:"Es la observación del último párrafo, importante, pero secundaria respecto del argumento completo."}
+      ],
+      pistas:["No busques una oración: busca lo que resulta de juntar los cuatro párrafos.","Fíjate en la cadena: llega menos agua → se compra más cara → se guarda → zancudos → dengue."]},
+    {tipo:"consolidacion", op:"Relacionar", enun:"Sin pistas: la última frase dice que «estar conectado y recibir agua no siempre son la misma cosa». ¿Con qué parte anterior del texto se relaciona directamente?",
+      ops:[
+        {t:"Con los barrios donde el agua llega todos los días.", ok:false, fb:"En esos barrios conexión y servicio coinciden. La frase señala justamente los casos donde no coinciden."},
+        {t:"Con los sectores donde el agua llega solo por horas o no llega.", ok:true, fb:"Correcto. Esos sectores pueden figurar como conectados en las cifras de cobertura y aun así no recibir agua."},
+        {t:"Con el precio que cobran los carrotanques.", ok:false, fb:"El precio es otro asunto: la frase habla de la diferencia entre la cifra oficial y la realidad."},
+        {t:"Con la transmisión del dengue.", ok:false, fb:"El dengue es una consecuencia posterior en la cadena, no lo que la frase final contrasta."}
+      ]},
+    {tipo:"escritura", op:"Relacionar", enun:"Escribe en una o dos frases la idea principal del texto, con tus propias palabras. No copies ninguna oración.",
+      criterios:["Mi frase junta varias ideas del texto y no repite una sola.",
+                 "Menciono la relación entre el acceso al agua y otro problema.",
+                 "Está escrita con mis palabras, no copiada."],
+      modelo:"En la ciudad el agua no llega igual para todos, y a los barrios que menos reciben eso les cuesta doble: pagan más cara el agua y además se enferman más, porque al guardarla se crían los zancudos que transmiten el dengue."},
+    {tipo:"cierre", txt:"Relacionar es unir lo que el texto dejó separado: un pronombre con lo que reemplaza, un párrafo con otro, y todos ellos con una idea que nunca se escribió."}
+  ]
+},
+{
+  id:5, nombre:"Nivel 5", titulo:"Descubrir la intención", op:"Propósito e intención del autor (D5)",
+  objetivo:"Reconocer para qué fue escrito un texto y qué postura tiene quien lo escribió.",
+  pistas:1, fig:FIG.proposito,
+  pasos:[
+    {tipo:"organizador", enun:"Antes de leer: tres personas escriben sobre la misma playa llena de basura. ¿Crees que escribirán lo mismo?",
+      ops:[
+        {t:"No, porque cada una quiere lograr algo distinto.", fb:"Esa es exactamente la idea de este nivel."},
+        {t:"Sí, porque el hecho es el mismo.", fb:"El hecho sí, pero lo que cada quien busca al contarlo cambia el texto por completo. Compruébalo."},
+        {t:"Depende de quién escriba.", fb:"Correcto, y sobre todo depende de para qué escriba."}
+      ],
+      cierre:"Un mismo hecho da lugar a textos muy distintos según el propósito de quien escribe."},
+    {tipo:"texto", h:"Texto A", audio:true, parrafos:[
+      "<i>Publicado en un periódico local.</i>",
+      "La jornada de limpieza realizada el sábado en la playa recogió 1.2 toneladas de residuos, según el balance entregado por los organizadores. Participaron 180 personas, entre estudiantes, pescadores y funcionarios del distrito. El material recogido fue principalmente plástico de un solo uso."
+    ]},
+    {tipo:"texto", h:"Texto B", audio:true, parrafos:[
+      "<i>Cartel pegado en la entrada de la playa.</i>",
+      "Lo que dejas hoy en la arena vuelve mañana en el pescado. Cada bolsa que te llevas de regreso es una menos flotando allá afuera. No cuesta nada. Llévate lo tuyo."
+    ]},
+    {tipo:"texto", h:"Texto C", audio:true, parrafos:[
+      "<i>Fragmento de una carta escrita por un estudiante.</i>",
+      "Mi abuelo dice que aquí antes se veía el fondo desde la orilla y que él aprendió a nadar en esta misma agua. Yo nunca la he visto así. Cuando barrí el pedazo que me tocó el sábado, me quedé pensando en que estaba limpiando algo que ni siquiera conocí."
+    ]},
+    {tipo:"reto", op:"Intención", enun:"¿Cuál es el propósito principal del Texto A?",
+      ops:[
+        {t:"Convencer a los lectores de que participen en la próxima jornada.", ok:false, fb:"No hay ninguna invitación ni llamado. Solo hay datos de lo ocurrido."},
+        {t:"Informar sobre lo que ocurrió y con qué resultados.", ok:true, fb:"Correcto. Cifras, participantes y tipo de material: el texto reporta, no persuade ni conmueve."},
+        {t:"Denunciar a quienes ensucian la playa.", ok:false, fb:"No se señala a ningún responsable ni se emite juicio sobre nadie."},
+        {t:"Expresar lo que sintió alguien en la jornada.", ok:false, fb:"No aparece ninguna emoción ni ninguna experiencia personal."}
+      ],
+      pistas:["Fíjate en qué predomina: ¿datos, apelaciones al lector o sentimientos?"],
+      resalta:"recogió 1.2 toneladas de residuos"},
+    {tipo:"reto", op:"Intención", enun:"El Texto B dice «Lo que dejas hoy en la arena vuelve mañana en el pescado». ¿Qué revela esa frase sobre la postura de quien escribe?",
+      ops:[
+        {t:"Que considera que el problema no tiene solución.", ok:false, fb:"Al contrario: el cartel termina indicando algo concreto que sí se puede hacer."},
+        {t:"Que responsabiliza al lector y le muestra que el daño lo alcanza a él mismo.", ok:true, fb:"Correcto. Habla de «lo que dejas» y de «lo tuyo»: interpela directamente y muestra que la consecuencia regresa al propio lector."},
+        {t:"Que culpa a las empresas que producen plástico.", ok:false, fb:"El cartel no menciona empresas en ningún momento; se dirige a quien lo lee."},
+        {t:"Que solo busca informar sobre la contaminación del mar.", ok:false, fb:"Informar no requiere hablarle de tú al lector ni pedirle que haga algo."}
+      ],
+      pistas:["Cuenta cuántas veces el texto le habla directamente al lector."],
+      resalta:"Lo que dejas hoy en la arena vuelve mañana en el pescado"},
+    {tipo:"emparejar", op:"Intención", enun:"Une cada texto con el propósito que lo define.",
+      izq:[{id:"A",t:"Texto A (periódico)"},{id:"B",t:"Texto B (cartel)"},{id:"C",t:"Texto C (carta)"}],
+      der:[
+        {id:"A",t:"Informar con datos sobre un hecho ocurrido."},
+        {id:"B",t:"Convencer al lector de cambiar su comportamiento."},
+        {id:"C",t:"Compartir una experiencia personal y hacer sentir algo."}
+      ],
+      pistas:["Pregúntate qué querría lograr cada autor en el lector: que sepa, que actúe o que sienta."]},
+    {tipo:"consolidacion", op:"Intención", enun:"Sin pistas: en el Texto C, ¿qué quiere transmitir el estudiante con la frase final «estaba limpiando algo que ni siquiera conocí»?",
+      ops:[
+        {t:"Que no entiende para qué sirvió la jornada de limpieza.", ok:false, fb:"No cuestiona la utilidad de la jornada; reflexiona sobre otra cosa."},
+        {t:"Que heredó un daño que él no causó y que nunca vio la playa como era.", ok:true, fb:"Correcto. La frase contrasta el relato del abuelo con su propia experiencia: limpia una pérdida que no vivió."},
+        {t:"Que la playa estaba tan sucia que no se reconocía.", ok:false, fb:"«No conocí» se refiere a la playa limpia del abuelo, no al aspecto actual de la arena."},
+        {t:"Que su abuelo exageraba al contar cómo era antes.", ok:false, fb:"No hay ninguna duda sobre el relato del abuelo: lo toma como cierto y por eso siente la pérdida."}
+      ]},
+    {tipo:"cierre", txt:"Descubrir la intención es preguntarse «¿para qué me están escribiendo esto?». La respuesta suele estar en cómo está escrito, más que en lo que dice."}
+  ]
+},
+{
+  id:6, nombre:"Nivel 6", titulo:"Reto final", op:"Integración de las cinco operaciones",
+  objetivo:"Movilizar las cinco operaciones sobre un texto nuevo, sin pistas ni apoyo.",
+  pistas:0, fig:FIG.integra,
+  pasos:[
+    {tipo:"info", h:"Cómo funciona este nivel", txt:[
+      "Este nivel <b>no tiene pistas</b> y el profesor no va a intervenir.",
+      "Vas a leer un texto nuevo y a responder cinco retos, uno por cada operación que trabajaste.",
+      "Si te equivocas, vas a ver la explicación igual. Aquí lo que importa no es acertar todo, sino ver hasta dónde puedes llegar solo."
+    ]},
+    {tipo:"texto", h:"El árbol del patio", audio:true, parrafos:[
+      "Cuando ampliaron el salón de sexto, el maestro de obra midió el patio y dijo que el palo de mango estorbaba. Nadie discutió: la obra ya estaba aprobada y el plano venía firmado desde la Secretaría.",
+      "La señora del aseo pidió que esperaran una semana. No explicó por qué y algunos pensaron que era por la sombra, porque a esa hora el patio arde.",
+      "El lunes siguiente llegó con un balde y una pala prestada. Cavó alrededor del tronco, envolvió la tierra de las raíces en un costal húmedo y pidió ayuda a dos muchachos de once para cargarlo hasta la esquina del patio, donde no había nada.",
+      "El árbol perdió casi todas las hojas y estuvo dos meses pelado. En noviembre soltó los primeros brotes.",
+      "El acta de la obra dice: «se retiró un árbol». La señora del aseo nunca la leyó."
+    ]},
+    {tipo:"consolidacion", op:"Descifrar", enun:"En el primer párrafo, «el palo de mango estorbaba» significa que el árbol:",
+      ops:[
+        {t:"Estaba enfermo y podía caerse.", ok:false, fb:"No hay ninguna mención al estado del árbol. La frase viene después de medir el patio."},
+        {t:"Ocupaba un espacio que la construcción necesitaba.", ok:true, fb:"Correcto. Lo dice el maestro de obra después de medir: es un problema de espacio, no del árbol."},
+        {t:"Molestaba a los estudiantes en el recreo.", ok:false, fb:"El texto no menciona el recreo ni a los estudiantes en ese momento."},
+        {t:"Daba demasiada sombra al salón.", ok:false, fb:"La sombra se menciona después, y como algo que la gente valoraba, no como una molestia."}
+      ]},
+    {tipo:"consolidacion", op:"Deducir", enun:"¿Por qué la señora del aseo pidió que esperaran una semana?",
+      ops:[
+        {t:"Para conseguir cómo trasplantar el árbol en lugar de que lo tumbaran.", ok:true, fb:"Correcto. El texto no lo dice, pero lo muestra: el lunes siguiente aparece con balde, pala prestada y costal. Necesitaba conseguir las herramientas y la ayuda."},
+        {t:"Para que la obra no empezara tan rápido.", ok:false, fb:"No se opone a la obra en ningún momento: se ocupa del árbol, no del salón."},
+        {t:"Para aprovechar la sombra unos días más.", ok:false, fb:"Esa fue la suposición de «algunos», y el texto la presenta justamente como equivocada."},
+        {t:"Para pedir permiso en la Secretaría.", ok:false, fb:"El plano ya venía firmado y ella nunca aparece tramitando nada."}
+      ]},
+    {tipo:"consolidacion", op:"Relacionar", enun:"«No explicó por qué y algunos pensaron que era por la sombra». ¿Qué función cumple esa frase en el relato completo?",
+      ops:[
+        {t:"Explicar que en el patio hace mucho calor.", ok:false, fb:"El calor es un dato secundario, mencionado de paso para justificar la suposición equivocada."},
+        {t:"Mostrar que nadie imaginó lo que ella iba a hacer.", ok:true, fb:"Correcto. Al registrar una suposición equivocada, el texto prepara el contraste con lo que realmente ocurrió el lunes."},
+        {t:"Indicar que la señora del aseo era una persona callada.", ok:false, fb:"Se dice que no explicó ese motivo, no que fuera callada en general."},
+        {t:"Señalar que los demás no querían ayudarla.", ok:false, fb:"Cuando pide ayuda, dos muchachos se la dan. Nadie se niega en el relato."}
+      ]},
+    {tipo:"consolidacion", op:"Anticipar", enun:"El texto dice que en noviembre el árbol «soltó los primeros brotes». Si el relato continuara un año más, ¿qué es lo más probable?",
+      ops:[
+        {t:"Que el árbol se secara de todos modos.", ok:false, fb:"Los brotes indican lo contrario: después de dos meses pelado, el árbol reaccionó."},
+        {t:"Que el árbol siguiera creciendo en su nuevo lugar.", ok:true, fb:"Correcto. Que soltara brotes tras el trasplante es el indicio de que prendió y va a seguir."},
+        {t:"Que lo devolvieran a su sitio original.", ok:false, fb:"En ese sitio se construyó el salón; el texto no deja espacio para esa posibilidad."},
+        {t:"Que la Secretaría ordenara retirarlo otra vez.", ok:false, fb:"Nada en el texto sugiere un nuevo conflicto con la Secretaría."}
+      ]},
+    {tipo:"consolidacion", op:"Intención", enun:"El texto termina con el acta que dice «se retiró un árbol» y con que ella nunca la leyó. ¿Para qué cierra así el autor?",
+      ops:[
+        {t:"Para criticar que las actas de obra estén mal escritas.", ok:false, fb:"El problema no es la redacción del acta: es lo que el acta no alcanza a registrar."},
+        {t:"Para mostrar el contraste entre lo que quedó registrado y lo que realmente pasó.", ok:true, fb:"Correcto. El acta resume en tres palabras un trabajo que nadie ordenó ni anotó, y el cierre subraya esa distancia."},
+        {t:"Para informar cómo se documenta legalmente una obra escolar.", ok:false, fb:"El texto no explica ningún procedimiento; se sirve del acta para producir un contraste."},
+        {t:"Para indicar que la señora del aseo no sabía leer.", ok:false, fb:"Dice que nunca la leyó, no que no supiera. Que no la leyera refuerza que actuó sin esperar reconocimiento."}
+      ]},
+    {tipo:"cierre", txt:"Acabas de anticipar, deducir, descifrar, relacionar y descubrir una intención, todo sobre un mismo texto y sin ayuda. Eso es leer entre líneas."}
+  ]
+}
+];
+
+/* ------------------------------- ESTADO -------------------------------- */
+const S = {
+  cod:"", inicio:null, vista:"inicio", nivel:0, paso:0,
+  reg:{}, contados:{}, explora:false,
+  insignias:{},    // clave -> true
+  hechos:{},       // nivel -> true
+  pasoEstado:null
+};
+NIVELES.forEach(n=>S.reg[n.id]={retos:0,completados:0,primer:0,intentos:0,pistas:0,ms:0,t0:null});
+
+const INSIGNIAS = {
+  justifica:{t:"Te apoyaste en el texto", d:"Justificaste una respuesta señalando dónde lo viste."},
+  corrige:{t:"Corregiste tu propia respuesta", d:"Te equivocaste, leíste la explicación y volviste a intentar hasta acertar."},
+  sinpistas:{t:"Lo resolviste sin pistas", d:"Completaste un nivel entero sin pedir ninguna pista."},
+  cinco:{t:"Las cinco operaciones", d:"Terminaste los cinco niveles de operaciones inferenciales."},
+  final:{t:"Reto final superado", d:"Completaste el nivel de integración sin apoyos."}
+};
+
+/* ----------------------------- UTILIDADES ------------------------------ */
+const $ = s=>document.querySelector(s);
+function contar(nid){ const k=nid+"-"+S.paso; if(!S.contados[k]){S.contados[k]=true; S.reg[nid].retos++;} }
+const app = ()=>$("#app");
+let fsGrande=false;
+function fuente(){
+  fsGrande=!fsGrande;
+  document.documentElement.style.setProperty('--fs', fsGrande?'20px':'17px');
+  document.documentElement.style.setProperty('--fsLect', fsGrande?'23px':'19px');
+}
+function esc(s){return s;}
+/* Voz en espanol latinoamericano: se prefiere una voz de America Latina
+   sobre la de Espana; si el equipo no tiene ninguna, se usa es-MX como base. */
+let VOZ=null;
+const PREF_VOZ=['es-co','es-mx','es-us','es-419','es-pe','es-cl','es-ar','es-ve','es-ec','es-gt','es-bo','es-cr','es-do','es-hn','es-ni','es-pa','es-py','es-sv','es-uy','es-pr'];
+function normLang(l){ return (l||'').replace(/_/g,'-').toLowerCase(); }
+function elegirVoz(){
+  let vs=[];
+  try{ vs=speechSynthesis.getVoices()||[]; }catch(e){ return null; }
+  if(!vs.length) return null;
+  for(const p of PREF_VOZ){
+    const v=vs.find(x=>normLang(x.lang)===p);
+    if(v) return v;
+  }
+  for(const p of PREF_VOZ){
+    const v=vs.find(x=>normLang(x.lang).indexOf(p)===0);
+    if(v) return v;
+  }
+  const lat=vs.find(x=>normLang(x.lang).indexOf('es')===0 && normLang(x.lang)!=='es-es' && normLang(x.lang)!=='es');
+  if(lat) return lat;
+  return vs.find(x=>normLang(x.lang).indexOf('es')===0)||null;
+}
+if('speechSynthesis' in window){
+  try{
+    VOZ=elegirVoz();
+    speechSynthesis.onvoiceschanged=function(){ VOZ=elegirVoz(); };
+  }catch(e){}
+}
+function hablar(txt){
+  if(!('speechSynthesis' in window)){alert("Este navegador no permite leer el texto en voz alta.");return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt.replace(/<[^>]+>/g,' '));
+  if(!VOZ) VOZ=elegirVoz();
+  if(VOZ){ u.voice=VOZ; u.lang=VOZ.lang; } else { u.lang='es-MX'; }
+  u.rate=.92; u.pitch=1;
+  speechSynthesis.speak(u);
+}
+function ir(v,n){ speechSynthesis && speechSynthesis.cancel(); S.vista=v; if(n!==undefined){S.nivel=n;S.paso=0;} render(); window.scrollTo(0,0); }
+function insignia(k){ if(!S.insignias[k]){S.insignias[k]=true;} }
+
+/* ------------------------------ VISTAS --------------------------------- */
+function render(){
+  $("#quien").textContent = S.cod?("Código: "+S.cod):"";
+  const v={inicio:vInicio,mapa:vMapa,nivel:vNivel,bitacora:vBitacora,juez:vJuez,ficha:vFicha}[S.vista];
+  app().innerHTML = v();
+  if(S.vista==="nivel") activarPaso();
+}
+
+/* --- Inicio --- */
+function vInicio(){
+  return `
+  <h1>Leer entre líneas</h1>
+  <p class="lect">Un recurso para aprender a entender lo que los textos <b>no dicen</b> pero dejan ver.</p>
+  <div class="card acento">
+    <div class="eti">Antes de empezar</div>
+    <p>Escribe el código que te asignó tu profesor. No escribas tu nombre.</p>
+    <p><input type="text" id="cod" placeholder="E-01" maxlength="8" style="width:130px"> 
+    <button class="btn" onclick="entrar()">Comenzar</button></p>
+  </div>
+  <div class="card">
+    <div class="eti">Qué vas a hacer</div>
+    <p>Seis niveles. En cada uno se trabaja una manera distinta de deducir: anticipar lo que sigue, encontrar causas que no están escritas, adivinar palabras por el contexto, unir ideas separadas y descubrir para qué fue escrito un texto.</p>
+    <p>Cada nivel tiene <b>menos pistas</b> que el anterior. El último no tiene ninguna.</p>
+    <p class="mini">Aquí no hay tabla de posiciones ni se premia la rapidez. Nadie compite con nadie.</p>
+  </div>
+  <div class="nav">
+    <button class="btn gris" onclick="ir('ficha')">Ficha del recurso</button>
+    <button class="btn gris" onclick="ir('juez')">Guía para jueces expertos</button>
+  </div>`;
+}
+function entrar(){
+  const c=$("#cod").value.trim();
+  S.cod = c||"SIN-CÓDIGO";
+  S.inicio = Date.now();
+  ir('mapa');
+}
+
+/* --- Mapa de niveles --- */
+function vMapa(){
+  const cards = NIVELES.map(n=>{
+    const hecho=S.hechos[n.id];
+    const bloq = !S.explora && n.id>0 && !S.hechos[n.id-1];
+    return `<button class="nivel" ${bloq?'disabled':''} onclick="ir('nivel',${n.id})">
+      <div class="n">${n.nombre} · ${n.pistas} ${n.pistas===1?'pista':'pistas'} por reto</div>
+      <div class="t">${n.titulo}</div>
+      <div class="d">${n.op}</div>
+      <div class="est ${hecho?'p':'b'}">${hecho?'✓ Completado':(bloq?'Se abre al terminar el anterior':'Disponible')}</div>
+    </button>`;
+  }).join("");
+  const total=NIVELES.length, hechos=Object.keys(S.hechos).length;
+  return `
+  <h1>Tus niveles</h1>
+  <div class="barra"><i style="width:${Math.round(hechos/total*100)}%"></i></div>
+  <p class="mini">${hechos} de ${total} niveles completados</p>
+  <div class="grid" style="margin-top:18px">${cards}</div>
+  <div class="nav">
+    <button class="btn gris" onclick="ir('bitacora')">Ver mi bitácora</button>
+    <button class="btn gris" onclick="ir('ficha')">Ficha del recurso</button>
+    <button class="btn gris" onclick="ir('juez')">Guía para jueces</button>
+  </div>`;
+}
+
+/* --- Nivel (stepper) --- */
+function vNivel(){
+  const n=NIVELES[S.nivel], p=n.pasos[S.paso];
+  if(S.reg[n.id].t0===null) S.reg[n.id].t0=Date.now();
+  const prog = Math.round((S.paso)/(n.pasos.length-1)*100);
+  let cuerpo="";
+  if(p.tipo==="info") cuerpo=pInfo(p);
+  if(p.tipo==="texto") cuerpo=pTexto(p,n);
+  if(p.tipo==="organizador") cuerpo=pOrg(p);
+  if(p.tipo==="reto"||p.tipo==="consolidacion") cuerpo=pReto(p,n);
+  if(p.tipo==="emparejar") cuerpo=pEmparejar(p,n);
+  if(p.tipo==="marcado") cuerpo=pMarcado(p,n);
+  if(p.tipo==="escritura") cuerpo=pEscritura(p);
+  if(p.tipo==="cierre") cuerpo=pCierre(p,n);
+  return `
+  <p class="mini" style="margin-top:16px">${n.nombre} · ${n.op}</p>
+  <h1 style="margin-top:0">${n.titulo}</h1>
+  <div class="card" style="padding:12px 16px">
+    <div class="eti" style="margin:0">Objetivo del nivel</div>
+    <div>${n.objetivo}</div>
+  </div>
+  <div class="barra"><i style="width:${prog}%"></i></div>
+  <p class="mini">Paso ${S.paso+1} de ${n.pasos.length}</p>
+  ${n.fig&&S.paso===0?n.fig:""}
+  <div id="zona">${cuerpo}</div>`;
+}
+
+function pInfo(p){
+  return `<div class="card"><h2 style="margin-top:0">${p.h}</h2>
+  ${p.txt.map(t=>`<p>${t}</p>`).join("")}
+  <div class="nav"><button class="btn" onclick="avanzar()">Continuar</button></div></div>`;
+}
+function pTexto(p,n){
+  const plano = p.parrafos.join(" ");
+  return `<div class="card">
+    <div class="eti">${p.h||"Lectura"}</div>
+    <div class="lect" id="lect">${p.parrafos.map(t=>`<p>${t}</p>`).join("")}</div>
+    <div class="nav">
+      ${p.audio?`<button class="btn sec sm" onclick="hablar(${JSON.stringify(plano).replace(/"/g,'&quot;')})">Escuchar el texto</button>
+      <button class="btn gris sm" onclick="speechSynthesis.cancel()">Detener</button>`:""}
+    </div>
+    <div class="nav"><button class="btn" onclick="avanzar()">Ya lo leí, continuar</button></div>
+  </div>`;
+}
+function pOrg(p){
+  return `<div class="card acento">
+    <div class="eti">Antes de leer · activa lo que ya sabes</div>
+    <p style="font-weight:600">${p.enun}</p>
+    <div id="ops">${p.ops.map((o,i)=>`<button class="op" onclick="orgSel(${i})">${o.t}</button>`).join("")}</div>
+    <div id="fb"></div>
+  </div>`;
+}
+function orgSel(i){
+  const p=NIVELES[S.nivel].pasos[S.paso];
+  document.querySelectorAll("#ops .op").forEach(b=>b.disabled=true);
+  document.querySelectorAll("#ops .op")[i].classList.add("ok");
+  $("#fb").innerHTML=`<div class="card bienc" style="margin-top:14px"><p>${p.ops[i].fb}</p>
+    <p class="mini">${p.cierre}</p>
+    <div class="nav"><button class="btn" onclick="avanzar()">Continuar</button></div></div>`;
+}
+
+/* --- Reto de opción múltiple --- */
+function pReto(p,n){
+  const sinP = p.tipo==="consolidacion" || n.pistas===0;
+  S.pasoEstado={intentos:0,pistasUsadas:0,ok:false};
+  contar(n.id);
+  return `<div class="card">
+    <div class="eti">${p.tipo==="consolidacion"?"Reto de cierre · sin pistas":"Reto · "+p.op}</div>
+    <p style="font-weight:600">${p.enun}</p>
+    <div id="ops">${p.ops.map((o,i)=>`<button class="op" onclick="retoSel(${i})"><span class="mk">${"abcd"[i]})</span>${o.t}</button>`).join("")}</div>
+    <div class="nav">
+      ${sinP?`<span class="mini">Este reto no tiene pistas.</span>`
+            :`<button class="btn pista sm" id="bp" onclick="pedirPista()">Pedir una pista (${n.pistas} disponibles)</button>`}
+    </div>
+    <div id="pistas"></div>
+    <div id="fb"></div>
+  </div>`;
+}
+function pedirPista(){
+  const n=NIVELES[S.nivel], p=n.pasos[S.paso];
+  const k=S.pasoEstado.pistasUsadas;
+  const disp = Math.min(n.pistas, (p.pistas||[]).length);
+  if(k>=disp) return;
+  S.pasoEstado.pistasUsadas++; S.reg[n.id].pistas++;
+  $("#pistas").innerHTML += `<div class="card pistac"><div class="eti" style="color:var(--pista)">Pista ${k+1}</div><p>${p.pistas[k]}</p></div>`;
+  // La última pista resalta el fragmento pertinente en la lectura, si existe
+  if(S.pasoEstado.pistasUsadas===disp && p.resalta){
+    $("#pistas").innerHTML += `<div class="card pistac"><div class="eti" style="color:var(--pista)">Dónde mirar</div>
+      <p class="lect" style="font-size:1em"><span class="res">${p.resalta}</span></p></div>`;
+  }
+  const rest = disp - S.pasoEstado.pistasUsadas;
+  const b=$("#bp");
+  if(b){ b.textContent = rest>0?`Pedir otra pista (${rest} disponibles)`:"No quedan más pistas"; b.disabled = rest<=0; }
+}
+function retoSel(i){
+  const n=NIVELES[S.nivel], p=n.pasos[S.paso], o=p.ops[i];
+  const btns=document.querySelectorAll("#ops .op");
+  S.pasoEstado.intentos++; S.reg[n.id].intentos++;
+  btns[i].classList.add(o.ok?"ok":"no");
+  btns[i].querySelector(".mk").textContent = o.ok? "✓ " : "✕ ";
+  $("#fb").innerHTML = `<div class="card ${o.ok?'bienc':'malc'}">
+    <div class="eti">${o.ok?"✓ Correcto":"✕ Todavía no"}</div><p>${o.fb}</p>
+    ${o.ok?`<div class="nav"><button class="btn" onclick="avanzar()">Continuar</button></div>`
+          :`<div class="nav"><button class="btn sec" onclick="reintentar()">Volver a intentarlo</button></div>`}</div>`;
+  if(o.ok){
+    btns.forEach(b=>b.disabled=true);
+    S.pasoEstado.ok=true; S.reg[n.id].completados++;
+    if(S.pasoEstado.intentos===1) S.reg[n.id].primer++;
+    if(S.pasoEstado.intentos>1) insignia("corrige");
+  } else {
+    btns[i].disabled=true;
+  }
+}
+function reintentar(){ $("#fb").innerHTML=""; }
+
+/* --- Emparejar --- */
+function pEmparejar(p,n){
+  S.pasoEstado={intentos:0,pistasUsadas:0,sel:null,hechas:{},total:p.izq.length};
+  contar(n.id);
+  const izq=p.izq.map((x,i)=>`<div class="pz" id="i${i}" onclick="empSel('i',${i})">${x.t}</div>`).join("");
+  const der=p.der.map((x,i)=>`<div class="pz" id="d${i}" onclick="empSel('d',${i})">${x.t}</div>`).join("");
+  return `<div class="card">
+    <div class="eti">Reto · ${p.op} · une las parejas</div>
+    <p style="font-weight:600">${p.enun}</p>
+    <p class="mini">Toca uno de la izquierda y después el que le corresponde a la derecha.</p>
+    <div class="par"><div><div class="eti">Hecho</div>${izq}</div><div><div class="eti">Explicación</div>${der}</div></div>
+    <div class="nav">${n.pistas>0?`<button class="btn pista sm" id="bp" onclick="pedirPista()">Pedir una pista (${n.pistas} disponibles)</button>`:`<span class="mini">Sin pistas.</span>`}</div>
+    <div id="pistas"></div><div id="fb"></div>
+  </div>`;
+}
+function empSel(lado,i){
+  const n=NIVELES[S.nivel], p=n.pasos[S.paso], st=S.pasoEstado;
+  const el=$("#"+lado+i);
+  if(el.classList.contains("done")) return;
+  if(!st.sel){ document.querySelectorAll(".pz.act").forEach(x=>x.classList.remove("act")); st.sel={lado,i}; el.classList.add("act"); return; }
+  if(st.sel.lado===lado){ document.querySelectorAll(".pz.act").forEach(x=>x.classList.remove("act")); st.sel={lado,i}; el.classList.add("act"); return; }
+  const a=st.sel, b={lado,i};
+  const iz = a.lado==="i"?a.i:b.i, de = a.lado==="d"?a.i:b.i;
+  st.intentos++; S.reg[n.id].intentos++;
+  const ok = p.izq[iz].id===p.der[de].id;
+  document.querySelectorAll(".pz.act").forEach(x=>x.classList.remove("act"));
+  if(ok){
+    $("#i"+iz).classList.add("done"); $("#d"+de).classList.add("done");
+    $("#i"+iz).innerHTML = "✓ "+p.izq[iz].t; $("#d"+de).innerHTML = "✓ "+p.der[de].t;
+    st.hechas[iz]=true;
+    const n_ok=Object.keys(st.hechas).length;
+    $("#fb").innerHTML = `<div class="card bienc"><p>✓ Pareja correcta. Llevas ${n_ok} de ${st.total}.</p></div>`;
+    if(n_ok===st.total){
+      S.reg[n.id].completados++;
+      if(st.intentos===st.total) S.reg[n.id].primer++; else insignia("corrige");
+      $("#fb").innerHTML = `<div class="card bienc"><div class="eti">✓ Completado</div>
+        <p>Uniste todas las parejas. Ninguna de esas explicaciones estaba escrita en el texto: las dedujiste.</p>
+        <div class="nav"><button class="btn" onclick="avanzar()">Continuar</button></div></div>`;
+    }
+  } else {
+    $("#fb").innerHTML = `<div class="card malc"><p>✕ Esa pareja no encaja. Vuelve a leer las dos frases y busca cuál explica a cuál.</p></div>`;
+  }
+  st.sel=null;
+}
+
+/* --- Marcado en el texto --- */
+function pMarcado(p,n){
+  S.pasoEstado={intentos:0,pistasUsadas:0};
+  contar(n.id);
+  const frag=p.fragmento.map((f,i)=> f.sel?`<span class="tok" id="t${i}" onclick="marcar(${i})">${f.t}</span>`:f.t).join("");
+  return `<div class="card">
+    <div class="eti">Reto · ${p.op} · señala en el texto</div>
+    <p style="font-weight:600">${p.enun}</p>
+    <p class="lect" style="margin-top:14px">${frag}</p>
+    <div class="nav">${n.pistas>0?`<button class="btn pista sm" id="bp" onclick="pedirPista()">Pedir una pista (${n.pistas} disponibles)</button>`:`<span class="mini">Sin pistas.</span>`}</div>
+    <div id="pistas"></div><div id="fb"></div>
+  </div>`;
+}
+function marcar(i){
+  const n=NIVELES[S.nivel], p=n.pasos[S.paso], f=p.fragmento[i];
+  S.pasoEstado.intentos++; S.reg[n.id].intentos++;
+  const ok = f.id===p.correcto;
+  $("#t"+i).classList.add(ok?"okm":"nom");
+  $("#fb").innerHTML=`<div class="card ${ok?'bienc':'malc'}"><div class="eti">${ok?"✓ Correcto":"✕ Todavía no"}</div>
+    <p>${ok?p.fbOk:p.fbNo}</p>
+    ${ok?`<div class="nav"><button class="btn" onclick="avanzar()">Continuar</button></div>`:""}</div>`;
+  if(ok){
+    S.reg[n.id].completados++;
+    if(S.pasoEstado.intentos===1) S.reg[n.id].primer++; else insignia("corrige");
+    p.fragmento.forEach((x,j)=>{const e=$("#t"+j); if(e) e.onclick=null;});
+  }
+}
+
+/* --- Escritura con autocotejo --- */
+function pEscritura(p){
+  return `<div class="card">
+    <div class="eti">Escribe tu respuesta</div>
+    <p style="font-weight:600">${p.enun}</p>
+    <textarea id="txt" placeholder="Escribe aquí con tus propias palabras..."></textarea>
+    <div class="nav"><button class="btn" onclick="revisarEsc()">Listo, quiero revisar</button></div>
+    <div id="fb"></div>
+  </div>`;
+}
+function revisarEsc(){
+  const p=NIVELES[S.nivel].pasos[S.paso];
+  const v=$("#txt").value.trim();
+  if(v.length<15){ $("#fb").innerHTML=`<div class="card malc"><p>Escribe un poco más antes de revisar: al menos dos renglones.</p></div>`; return; }
+  $("#fb").innerHTML=`<div class="card">
+    <div class="eti">Compara tu respuesta</div>
+    <p class="lect" style="font-size:1em"><b>Una respuesta posible:</b> ${p.modelo}</p>
+    <p class="mini">No tiene que ser igual a la tuya. Revisa si cumpliste estas tres cosas:</p>
+    ${p.criterios.map((c,i)=>`<label class="chk"><input type="checkbox" id="c${i}"><span>${c}</span></label>`).join("")}
+    <div class="nav"><button class="btn" onclick="cerrarEsc()">Continuar</button></div></div>`;
+}
+function cerrarEsc(){
+  const p=NIVELES[S.nivel].pasos[S.paso];
+  let m=0; p.criterios.forEach((c,i)=>{ if($("#c"+i) && $("#c"+i).checked) m++; });
+  if(m>=2) insignia("justifica");
+  avanzar();
+}
+
+/* --- Cierre de nivel --- */
+function pCierre(p,n){
+  const r=S.reg[n.id];
+  if(!S.hechos[n.id]){
+    S.hechos[n.id]=true;
+    if(r.t0){ r.ms += Date.now()-r.t0; r.t0=null; }
+    if(r.pistas===0 && n.id>0) insignia("sinpistas");
+    if([1,2,3,4,5].every(k=>S.hechos[k])) insignia("cinco");
+    if(n.id===6) insignia("final");
+  }
+  const ida = r.retos? (r.pistas/r.retos).toFixed(2):"0.00";
+  return `<div class="card acento">
+    <div class="eti">Fin del nivel</div>
+    <p class="lect" style="font-size:1.05em">${p.txt}</p>
+  </div>
+  <div class="card">
+    <div class="eti">Cómo te fue en este nivel</div>
+    <table>
+      <tr><td>Retos resueltos</td><td><b>${r.completados} de ${r.retos}</b></td></tr>
+      <tr><td>Acertaste de una</td><td><b>${r.primer}</b></td></tr>
+      <tr><td>Pistas que pediste</td><td><b>${r.pistas}</b> (${ida} por reto)</td></tr>
+    </table>
+    <p class="mini">Pedir pistas no baja tu resultado. Sirven para ver cuánto apoyo necesitas todavía.</p>
+  </div>
+  <div class="nav">
+    <button class="btn" onclick="ir('mapa')">Volver a los niveles</button>
+    <button class="btn sec" onclick="ir('bitacora')">Ver mi bitácora</button>
+  </div>`;
+}
+
+function avanzar(){
+  const n=NIVELES[S.nivel];
+  if(S.paso < n.pasos.length-1){ S.paso++; speechSynthesis.cancel(); render(); window.scrollTo(0,0); }
+}
+function activarPaso(){}
+
+/* --- Bitácora --- */
+function vBitacora(){
+  const filas = NIVELES.map(n=>{
+    const r=S.reg[n.id]; const hecho=S.hechos[n.id];
+    const ida = r.retos? (r.pistas/r.retos).toFixed(2):"—";
+    return `<tr><td>${n.titulo}<br><span class="mini">${n.op}</span></td>
+      <td>${hecho?"✓ Completado":"Pendiente"}</td>
+      <td>${r.completados}/${r.retos}</td><td>${r.primer}</td><td>${r.pistas}</td><td>${ida}</td></tr>`;
+  }).join("");
+  const ins = Object.keys(INSIGNIAS).map(k=>{
+    const on=S.insignias[k];
+    return `<span class="ins ${on?'':'off'}" title="${INSIGNIAS[k].d}">${on?"★":"☆"} ${INSIGNIAS[k].t}</span>`;
+  }).join("");
+  return `
+  <h1>Mi bitácora</h1>
+  <p class="mini">Aquí ves tu propio recorrido. Esta información no se compara con la de nadie más.</p>
+  <div class="card">
+    <div class="eti">Mis niveles</div>
+    <table><tr><th>Nivel</th><th>Estado</th><th>Retos</th><th>De una</th><th>Pistas</th><th>Pistas por reto</th></tr>${filas}</table>
+    <p class="mini">«Pistas por reto» muestra cuánto apoyo necesitaste. Si va bajando de un nivel a otro, cada vez lo estás haciendo con menos ayuda.</p>
+  </div>
+  <div class="card">
+    <div class="eti">Insignias</div>
+    <p>${ins}</p>
+    <p class="mini">Las insignias se ganan por lo que lograste entender, nunca por rapidez.</p>
+  </div>
+  <div class="card">
+    <div class="eti">Para el docente</div>
+    <p class="mini">Exporta el registro de esta sesión para el Anexo H de la investigación.</p>
+    <div class="nav">
+      <button class="btn sec" onclick="exportar()">Descargar registro (CSV)</button>
+      <button class="btn gris" onclick="ir('mapa')">Volver</button>
+    </div>
+  </div>`;
+}
+function exportar(){
+  let f=["codigo;nivel;operacion;retos_presentados;retos_completados;aciertos_primer_intento;intentos_totales;pistas_solicitadas;IDA;TAPI;IP;IR;minutos"];
+  NIVELES.forEach(n=>{
+    const r=S.reg[n.id];
+    const ida=r.retos?(r.pistas/r.retos).toFixed(2):"";
+    const tapi=r.retos?((r.primer/r.retos)*100).toFixed(1):"";
+    const ip=r.retos?((r.completados/r.retos)*100).toFixed(1):"";
+    const ir_=r.retos?(r.intentos/r.retos).toFixed(2):"";
+    const min=(r.ms/60000).toFixed(1);
+    f.push([S.cod,n.nombre,n.op,r.retos,r.completados,r.primer,r.intentos,r.pistas,ida,tapi,ip,ir_,min].join(";"));
+  });
+  const csv=f.join("\n");
+  let ok=false;
+  try{
+    const b=new Blob([csv],{type:"text/csv;charset=utf-8"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(b);
+    a.download="registro_interaccion_"+(S.cod||"sin-codigo")+".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    ok=true;
+  }catch(e){ ok=false; }
+  mostrarCSV(csv, ok);
+}
+/* Dentro de una pagina incrustada el navegador puede bloquear la descarga:
+   el registro se muestra siempre en pantalla para copiarlo. */
+function mostrarCSV(csv, descargado){
+  let ov=document.getElementById('ovcsv');
+  if(!ov){ ov=document.createElement('div'); ov.id='ovcsv'; document.body.appendChild(ov); }
+  ov.setAttribute('style','position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(34,30,26,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:99');
+  const aviso = descargado
+    ? 'Se descargo el archivo. Si no lo encuentras, copia el texto de abajo y pegalo en una hoja de calculo.'
+    : 'Este navegador no permitio la descarga directa. Copia el texto y pegalo en una hoja de calculo: las columnas van separadas por punto y coma.';
+  ov.innerHTML='<div style="background:#fff;border:1px solid var(--linea);border-radius:12px;max-width:760px;width:100%;max-height:88%;overflow:auto;padding:18px 20px">'
+    +'<div class="eti">Registro de la sesion</div>'
+    +'<p class="mini">'+aviso+'</p>'
+    +'<textarea id="csvtxt" readonly style="min-height:210px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8em"></textarea>'
+    +'<div class="nav"><button class="btn" onclick="copiarCSV()">Copiar todo</button>'
+    +'<button class="btn gris" onclick="cerrarCSV()">Cerrar</button></div></div>';
+  const t=document.getElementById('csvtxt');
+  if(t) t.value=csv;
+}
+function copiarCSV(){
+  const t=document.getElementById('csvtxt');
+  if(!t) return;
+  t.removeAttribute('readonly'); t.focus(); t.select();
+  let hecho=false;
+  try{ hecho=document.execCommand('copy'); }catch(e){}
+  if(!hecho && navigator.clipboard){
+    try{ navigator.clipboard.writeText(t.value); hecho=true; }catch(e){}
+  }
+  t.setAttribute('readonly','readonly');
+  const b=document.querySelector('#ovcsv .btn');
+  if(b) b.textContent = hecho ? 'Copiado' : 'Selecciona y copia con Ctrl+C';
+}
+function cerrarCSV(){ const ov=document.getElementById('ovcsv'); if(ov) ov.remove(); }
+
+/* --- Ficha del recurso --- */
+function vFicha(){
+  return `
+  <h1>Ficha del recurso</h1>
+  <div class="card"><table>
+    <tr><th>Campo</th><th>Descripción</th></tr>
+    <tr><td>Nombre</td><td>Leer entre líneas</td></tr>
+    <tr><td>Autor</td><td>Daniel Chávez Aldana</td></tr>
+    <tr><td>Institución</td><td>I. E. Fe y Alegría Las Américas — Cartagena de Indias</td></tr>
+    <tr><td>Destinatarios</td><td>Estudiantes de grado sexto (11–12 años)</td></tr>
+    <tr><td>Área</td><td>Humanidades, Lengua Castellana</td></tr>
+    <tr><td>Objetivo</td><td>Fortalecer las cinco operaciones del nivel inferencial: anticipar, deducir causas y consecuencias, construir el significado por contexto, relacionar ideas y reconstruir el propósito del autor</td></tr>
+    <tr><td>Metodología activa</td><td>Gamificación (Deterding et al., 2011)</td></tr>
+    <tr><td>Fundamento</td><td>Kintsch y van Dijk (1978); Vygotsky (1978); Ausubel (2002); Solé (1992); Pearson y Gallagher (1983); Mayer (2009); CAST (2018)</td></tr>
+    <tr><td>Estructura</td><td>7 niveles: familiarización, cinco operaciones e integración</td></tr>
+    <tr><td>Duración de uso</td><td>6 sesiones de 60 minutos</td></tr>
+    <tr><td>Requisitos</td><td>Navegador web. Funciona sin conexión a internet</td></tr>
+    <tr><td>Textos</td><td>Elaboración propia; el Nivel 1 adapta motivos de tradición oral del Caribe colombiano (dominio público)</td></tr>
+    <tr><td>Versión</td><td>1.0 — para validación por jueces expertos</td></tr>
+    <tr><td>Licencia</td><td>Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0). Texto completo: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">creativecommons.org/licenses/by-nc-sa/4.0</a></td></tr>
+  </table></div>
+  <div class="nav"><button class="btn gris" onclick="ir('inicio')">Volver</button></div>`;
+}
+
+/* --- Guía para el juez --- */
+function vJuez(){
+  const C=[
+    ["A1","El recurso declara su objetivo en términos de operaciones inferenciales","Encabezado fijo de cada nivel: «Objetivo del nivel»"],
+    ["A2*","Correspondencia entre objetivo, actividades y evaluación","Cada nivel trabaja una sola operación y su reto de cierre evalúa esa misma operación"],
+    ["A3*","Ninguna tarea se resuelve localizando información explícita","Todos los retos exigen deducir; verificar especialmente los niveles 2 y 4"],
+    ["A4","Autocontenido, reutilizable y con metadatos","Archivo único; metadatos en la cabecera del documento y en «Ficha del recurso»"],
+    ["B1*","Organizador previo antes de la lectura","Paso «Antes de leer» en los niveles 1 a 5"],
+    ["B2*","Pistas graduadas a solicitud del estudiante","Botón «Pedir una pista»; nunca se despliegan automáticamente"],
+    ["B3*","Las pistas decrecen hasta desaparecer","Nivel 1 y 2: 3 pistas · Nivel 3 y 4: 2 · Nivel 5: 1 · Nivel 6: 0. Los retos de cierre nunca tienen pistas"],
+    ["B4*","Retroalimentación explicativa, no evaluativa","Cada opción incorrecta tiene su propia explicación de por qué no procede"],
+    ["C1","Niveles correspondientes a las cinco operaciones","Mapa de niveles"],
+    ["C2*","Reconocimientos por logro cognitivo, no por rapidez","Bitácora: las cinco insignias premian justificar, corregirse y resolver sin apoyo"],
+    ["C3*","Sin tablas de clasificación ni comparación pública","No existe ninguna pantalla comparativa; la bitácora es individual y lo declara"],
+    ["C4","Bitácora visible de progreso propio","Botón «Mi bitácora», disponible en todo momento"],
+    ["D1","Texto e imagen coherentes y contiguos","Figura del nivel, ubicada junto al objetivo y referida a la operación que se trabaja"],
+    ["D2*","Sin elementos decorativos, sonoros o animados","No hay animaciones, sonidos ni imágenes ornamentales"],
+    ["D3","Texto segmentado con control del avance","Nivel 1: lectura en tres partes con retos intercalados; el estudiante avanza al pulsar"],
+    ["D4","Las pistas visuales resaltan la información pertinente","La última pista de cada reto resalta el fragmento del texto donde está la clave"],
+    ["E1","Más de una forma de representación","Texto, figura y lectura en voz alta mediante síntesis de voz del navegador"],
+    ["E2","Más de una forma de expresión","Selección múltiple, emparejamiento, marcado sobre el texto y escritura breve"],
+    ["E3*","Consignas breves, literales y rutina predecible","Los seis niveles siguen la misma secuencia: antes, durante y después"],
+    ["E4","Tipografía, tamaño y contraste; sin depender del color","Botón A+/A−; los resultados se indican con ✓ y ✕ y con texto, no solo con color"],
+    ["F1","Navegación autónoma tras la familiarización","Nivel 0 dedicado a la interfaz"],
+    ["F2*","Funciona en los equipos y el navegador de la sala","Requiere verificación técnica en sala antes de la sesión 2"],
+    ["F3*","Versión ejecutable de forma local","Este mismo archivo funciona sin conexión; basta copiarlo a cada equipo"],
+    ["F4","Registra nivel, intentos y pistas solicitadas","Bitácora y exportación en CSV con los cuatro índices del Anexo H"]
+  ];
+  return `
+  <h1>Guía para el juez experto</h1>
+  <div class="card acento">
+    <p>Este panel no forma parte de la experiencia del estudiante. Su función es facilitar la verificación de los veinticuatro criterios de la <b>Matriz de Criterios de Diseño y Validación del OVA</b> (Anexo E de la investigación).</p>
+    <p class="mini">Se recomienda recorrer al menos un reto de cada nivel, incluido el Nivel 6, antes de valorar. Los criterios marcados con asterisco son críticos: una valoración de 0 en cualquiera de ellos impide la implementación hasta su corrección.</p>
+  </div>
+  <div class="card">
+    <table><tr><th>N.º</th><th>Criterio</th><th>Dónde verificarlo</th></tr>
+    ${C.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join("")}</table>
+  </div>
+  <div class="card">
+    <div class="eti">Advertencias para la valoración</div>
+    <ul class="lim">
+      <li>Las respuestas de escritura breve se autocotejan contra una respuesta posible y tres criterios. No se califican automáticamente: la valoración formal corresponde a la rúbrica del Anexo B.</li>
+      <li>El registro de interacción se conserva únicamente durante la sesión abierta. Al cerrar el navegador se pierde, por lo que debe exportarse al final de cada sesión.</li>
+      <li>La lectura en voz alta depende de las voces instaladas en el equipo; conviene verificarla en la sala.</li>
+      <li>Los textos son de elaboración propia o adaptan motivos de tradición oral de dominio público, y son distintos de los empleados en las pruebas de los Anexos A y C.</li>
+    </ul>
+  </div>
+  <div class="card pistac">
+    <div class="eti" style="color:var(--pista)">Modo exploración</div>
+    <p>Para el estudiante los niveles se abren en orden. Active este modo para recorrerlos libremente durante la valoración.</p>
+    <div class="nav"><button class="btn pista" onclick="S.explora=true;S.cod=S.cod||'JUEZ';ir('mapa')">Abrir todos los niveles y explorar</button></div>
+  </div>
+  <div class="nav">
+    <button class="btn gris" onclick="ir('inicio')">Volver al inicio</button>
+  </div>`;
+}
+
+/* Desbloqueo para exploración de jueces: si entran por la guía, se abren todos los niveles */
+function abrirTodo(){ NIVELES.forEach(n=>{ if(n.id<6) S.hechos[n.id]=S.hechos[n.id]||false; }); }
+
+render();
+</script>
+</body>
+</html>
